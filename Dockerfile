@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 
-COPY app.js sheet-parser.js ./
+COPY app.js sheet-parser.js logger.js ./
 COPY views ./views
 
 ENV NODE_ENV=production

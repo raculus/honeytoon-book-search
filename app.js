@@ -1,26 +1,56 @@
+require("./logger").initLogger();
+
 const bodyParser = require("body-parser");
 const express = require("express");
 const SheetParser = require("./sheet-parser");
 const app = express();
 const port = 3001;
 
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    if (res.statusCode >= 400) {
+      const duration = Date.now() - start;
+      const message = `HTTP ${res.statusCode} ${req.method} ${req.originalUrl} (${duration}ms)`;
+      if (res.statusCode >= 500) {
+        console.error(message);
+      } else {
+        console.warn(message);
+      }
+    }
+  });
+  next();
+});
+
 app.use(express.static("views"));
 app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
 app.locals.assetVersion = process.env.ASSET_VERSION || Date.now().toString();
 
-sheet = new SheetParser();
+let sheet = new SheetParser();
+sheet
+  .ready()
+  .then(() => {
+    console.log(
+      `Sheet loaded: ${sheet.getBookList().length} books (${sheet.getBookcaseNumList().length} bookcases, ${sheet.getGenreList().length} genres)`
+    );
+  })
+  .catch((err) => {
+    console.error("Failed to load initial sheet:", err);
+  });
 
 app.get("/check-updates", async (req, res) => {
   const sheet2 = new SheetParser();
-  await sheet2.init();
+  await sheet2.ready();
 
   // 변경 여부 확인
   const isUpdated = JSON.stringify(sheet2.getBookList()) !== JSON.stringify(sheet.getBookList());
 
   if (isUpdated) {
     sheet = sheet2; // 변경 사항 적용
-    console.log("Sheet Updated");
+    console.log(
+      `Sheet Updated: ${sheet.getBookList().length} books (${sheet.getBookcaseNumList().length} bookcases, ${sheet.getGenreList().length} genres)`
+    );
   }
 
   res.json({ isUpdated }); // 변경 여부만 응답

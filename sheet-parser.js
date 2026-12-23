@@ -4,9 +4,13 @@ class SheetParser {
   constructor() {
     this.url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTgCuVKm3eT-h_n9btcKvJJSiZsqUZQFiRNpN5zDhabx4rbZVpdRRuNhbzQQgjccgLDyVmfSE1C8kTg/pub?output=tsv";
     this.bookList = null;
-    if (this.bookList === null) {
-      this.init();
-    }
+    this.bookcaseNumList = null;
+    this.genreList = null;
+    this.initPromise = this.init();
+  }
+
+  ready() {
+    return this.initPromise;
   }
 
   async init(){

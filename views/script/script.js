@@ -39,6 +39,11 @@ for (let i = 0; i < trList.length; i++) {
   trList[i].addEventListener("click", function () {
     const bookcaseNum = parseInt(trList[i].getElementsByClassName("bookcase-num")[0].textContent, 10);
 
+    if (isNaN(bookcaseNum)) {
+      removeMap();
+      return;
+    }
+
     // 이미지 토글
     if (this === previousClickedRow) {
       removeMap();

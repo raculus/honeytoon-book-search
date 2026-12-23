@@ -9,9 +9,9 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" type="text/css" href="./css/style.css" />
-    <link rel="stylesheet" type="text/css" href="./css/modern-input.css" />
-    <link rel="stylesheet" type="text/css" href="./css/dropdown.css" />
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=<%= assetVersion %>" />
+    <link rel="stylesheet" type="text/css" href="./css/modern-input.css?v=<%= assetVersion %>" />
+    <link rel="stylesheet" type="text/css" href="./css/dropdown.css?v=<%= assetVersion %>" />
     <script src="https://kit.fontawesome.com/b73678c91c.js" crossorigin="anonymous"></script>
     <title>허니툰 도서검색</title>
   </head>
@@ -53,7 +53,7 @@
             </button>
             <div class="dropdown-content" role="menu">
               <a href="#" class="genre-item" data-code="전체">전체</a>
-              <% for(var i = 0; i < genreList.length-1; i++){ %>
+              <% for(var i = 0; i < genreList.length; i++){ %>
               <% const genre = genreList[i] %>
               <a href="#" class="genre-item" data-code="<%= genre %>"><%= genre %></a>
               <% } %>
@@ -99,7 +99,7 @@
               <% for(var i = 0; i < bookList.length; i++){ %>
               <tr>
                 <td class="bookcase-num text-center">
-                  <span class="badge-bookcase"><%= parseInt(bookList[i].bookcaseNum, 10) %></span>
+                  <span class="badge-bookcase"><%= bookList[i].bookcaseNum %></span>
                 </td>
                 <td class="book-title"><%= bookList[i].title %></td>
                 <td class="genre-name text-center">
@@ -136,6 +136,6 @@
       <p>허니툰 도서검색</p>
     </footer>
 
-    <script src="./script/script.js"></script>
+    <script src="./script/script.js?v=<%= assetVersion %>"></script>
   </body>
 </html>

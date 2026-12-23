@@ -41,18 +41,35 @@ class SheetParser {
 
   async parseBookList() {
     const csvData = await this.fetchSheet();
-    const rows = csvData.split('\n');
-    const books = rows.map(row => {
-      const [bookcaseNum, title, volume, isComplete, genre] = row.split('\t');
-      return {
-        bookcaseNum,
-        title,
-        volume,
-        isComplete,
-        genre
-      };
-    });
-    books.shift();
+    const rows = csvData.split(/\r?\n/);
+    const books = rows
+      .slice(1)
+      .map(row => {
+        const [bookcaseNum = '', title = '', volume = '', isComplete = '', genre = ''] = row
+          .split('\t')
+          .map(col => col.trim());
+        return {
+          bookcaseNum,
+          title,
+          volume,
+          isComplete,
+          genre
+        };
+      })
+      .filter(book => {
+        const hasValidBookcaseNum = book.bookcaseNum !== '' && !isNaN(parseInt(book.bookcaseNum, 10));
+        const hasContent = Boolean(book.title || book.genre || book.volume || book.isComplete);
+        return hasValidBookcaseNum || hasContent;
+      })
+      .map(book => {
+        const parsedBookcaseNum = parseInt(book.bookcaseNum, 10);
+        return {
+          ...book,
+          bookcaseNum:
+            book.bookcaseNum !== '' && !isNaN(parsedBookcaseNum) ? String(parsedBookcaseNum) : '?',
+          genre: book.genre || '장르 없음'
+        };
+      });
     return books;
   }
 
@@ -67,7 +84,7 @@ class SheetParser {
     const genreSet = new Set();
 
     this.bookList.forEach(book => {
-      if (!genreSet.has(book.genre)) {
+      if (book.genre && !genreSet.has(book.genre)) {
         genreSet.add(book.genre);
       }
     });

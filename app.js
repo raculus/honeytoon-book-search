@@ -7,6 +7,7 @@ const port = 3001;
 app.use(express.static("views"));
 app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine", "ejs");
+app.locals.assetVersion = process.env.ASSET_VERSION || Date.now().toString();
 
 sheet = new SheetParser();
 
@@ -27,6 +28,7 @@ app.get("/check-updates", async (req, res) => {
 
 
 app.get("/", async (req, res) => {
+  res.set("Cache-Control", "no-cache");
   const bookList = sheet.getBookList();
   const bookcaseNums = sheet.getBookcaseNumList();
   const genreList = sheet.getGenreList();
@@ -39,6 +41,7 @@ app.get("/", async (req, res) => {
 });
 
 app.get("/map", (req, res) => {
+  res.set("Cache-Control", "no-cache");
   // const num = req.query.num;
   res.render("map", {
     num: req.query.num,

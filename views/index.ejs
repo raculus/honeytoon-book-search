@@ -85,55 +85,73 @@
           </span>
         </div>
 
-        <div class="table-wrap">
-          <table class="book-table">
-            <thead>
-              <tr>
-                <th class="col-bookcase">책장번호</th>
-                <th class="col-title">제목</th>
-                <th class="col-genre">장르</th>
-                <th class="col-volume">권수</th>
-              </tr>
-            </thead>
-            <tbody id="bookList">
-              <% for(var i = 0; i < bookList.length; i++){ %>
-              <tr>
-                <td class="bookcase-num text-center">
-                  <span class="badge-bookcase"><%= bookList[i].bookcaseNum %></span>
-                </td>
-                <td class="book-title"><%= bookList[i].title %></td>
-                <td class="genre-name text-center">
-                  <span class="badge-genre"><%= bookList[i].genre %></span>
-                </td>
-                <td class="book-volume text-center"><%= bookList[i].volume %><%= bookList[i].isComplete %></td>
-              </tr>
-              <% } %>
-            </tbody>
-          </table>
-          <div id="emptyState" class="empty-state hide">
-            <i class="fa-regular fa-face-frown empty-icon" aria-hidden="true"></i>
-            <p>일치하는 도서가 없습니다.</p>
-            <span>검색어나 필터 조건을 다시 확인해 주세요.</span>
+        <div class="table-scroll-container">
+          <div class="table-wrap">
+            <table class="book-table">
+              <thead>
+                <tr>
+                  <th class="col-bookcase">책장번호</th>
+                  <th class="col-title">제목</th>
+                  <th class="col-genre">장르</th>
+                  <th class="col-volume">권수</th>
+                </tr>
+              </thead>
+              <tbody id="bookList">
+                <% for(var i = 0; i < bookList.length; i++){ %>
+                <tr>
+                  <td class="bookcase-num text-center">
+                    <span class="badge-bookcase"><%= bookList[i].bookcaseNum %></span>
+                  </td>
+                  <td class="book-title"><%= bookList[i].title %></td>
+                  <td class="genre-name text-center">
+                    <span class="badge-genre"><%= bookList[i].genre %></span>
+                  </td>
+                  <td class="book-volume text-center"><%= bookList[i].volume %><%= bookList[i].isComplete %></td>
+                </tr>
+                <% } %>
+              </tbody>
+            </table>
+            <div id="emptyState" class="empty-state hide">
+              <i class="fa-regular fa-face-frown empty-icon" aria-hidden="true"></i>
+              <p>일치하는 도서가 없습니다.</p>
+              <span>검색어나 필터 조건을 다시 확인해 주세요.</span>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section class="map-card" aria-label="전체 책장 배치도">
-        <div class="map-card-header">
-          <h2>
-            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
-            책장 배치도
-          </h2>
-          <span>위 목록에서 도서를 클릭하면 해당 책장 번호가 표시됩니다.</span>
-        </div>
-        <div class="map-frame">
-          <object class="map-object" data="map" type="text/html" title="허니툰 책장 배치도"></object>
+          <div id="tableScrollbar" class="table-scrollbar hide" aria-hidden="true">
+            <div id="tableScrollbarThumb" class="table-scrollbar-thumb"></div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>허니툰 도서검색</p>
+    <dialog id="mapDialog" class="map-dialog" aria-labelledby="mapDialogTitle">
+      <div class="map-dialog-header">
+        <h2 id="mapDialogTitle">책장 위치</h2>
+        <button type="button" id="closeMapDialog" class="map-dialog-close" aria-label="지도 닫기">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <object id="bookcaseMap" class="bookcase-map-object" type="text/html" title="책장 위치 지도"></object>
+    </dialog>
+
+    <footer class="site-footer" aria-label="제목 첫 글자 필터">
+      <button type="button" class="initial-filter active" data-initial="전체" title="전체 0건">전체</button>
+      <button type="button" class="initial-filter" data-initial="ㄱ" title="ㄱ 0건">ㄱ</button>
+      <button type="button" class="initial-filter" data-initial="ㄴ" title="ㄴ 0건">ㄴ</button>
+      <button type="button" class="initial-filter" data-initial="ㄷ" title="ㄷ 0건">ㄷ</button>
+      <button type="button" class="initial-filter" data-initial="ㄹ" title="ㄹ 0건">ㄹ</button>
+      <button type="button" class="initial-filter" data-initial="ㅁ" title="ㅁ 0건">ㅁ</button>
+      <button type="button" class="initial-filter" data-initial="ㅂ" title="ㅂ 0건">ㅂ</button>
+      <button type="button" class="initial-filter" data-initial="ㅅ" title="ㅅ 0건">ㅅ</button>
+      <button type="button" class="initial-filter" data-initial="ㅇ" title="ㅇ 0건">ㅇ</button>
+      <button type="button" class="initial-filter" data-initial="ㅈ" title="ㅈ 0건">ㅈ</button>
+      <button type="button" class="initial-filter" data-initial="ㅊ" title="ㅊ 0건">ㅊ</button>
+      <button type="button" class="initial-filter" data-initial="ㅋ" title="ㅋ 0건">ㅋ</button>
+      <button type="button" class="initial-filter" data-initial="ㅌ" title="ㅌ 0건">ㅌ</button>
+      <button type="button" class="initial-filter" data-initial="ㅍ" title="ㅍ 0건">ㅍ</button>
+      <button type="button" class="initial-filter" data-initial="ㅎ" title="ㅎ 0건">ㅎ</button>
+      <button type="button" class="initial-filter" data-initial="A-Z" title="A-Z 0건">A-Z</button>
+      <button type="button" class="initial-filter" data-initial="기타" title="기타 0건">기타</button>
     </footer>
 
     <script src="./script/script.js?v=<%= assetVersion %>"></script>

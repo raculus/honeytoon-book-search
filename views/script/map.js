@@ -12,7 +12,7 @@ function drawCircle(findNum) {
       circle.setAttribute("cy", parseFloat(y) - 5);
       circle.setAttribute("r", 15);
       circle.setAttribute("fill", "none");
-      circle.setAttribute("stroke", "red");
+      circle.setAttribute("stroke", "#d93f34");
       circle.setAttribute("stroke-width", 4);
 
       element.parentNode.parentNode.parentNode.appendChild(circle);
